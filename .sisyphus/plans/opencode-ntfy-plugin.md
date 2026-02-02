@@ -194,7 +194,7 @@ Task 1 (Schema) ─┬─> Task 2 (DB Setup) ─> Task 3 (Utilities)
 
 ---
 
-- [ ] 2. Setup database connection and helpers
+- [x] 2. Setup database connection and helpers
 
   **What to do**:
   - Create database connection using `bun:sqlite` and `drizzle-orm/bun-sqlite`
