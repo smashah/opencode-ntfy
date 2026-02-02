@@ -40,3 +40,13 @@ Plan: opencode-ntfy-plugin
 - Query parameter handling: Used `new URL(req.url).searchParams.get()` for robust parsing.
 - Network binding: Bound to `0.0.0.0` as required to allow external access (e.g., from a phone on the same LAN).
 - Verification: Tested with a mocked DB connection due to missing `drizzle-orm` in the environment. Logic verified with `curl` for all endpoints.
+
+## [2026-02-02] Task 6: Main Plugin
+- OpenCode plugin pattern: `export const Plugin = async ({ project, client, $, directory, worktree }) => { ... }` returning `{ event: async ({ event }) => { ... } }`.
+- Event hooks implemented: `session.created`, `session.idle`, `session.error`, `permission.asked`.
+- Rate limiting integration: Check `rateLimiter.canSend()` before publishing; call `recordSend()` after successful publish.
+- Topic persistence: Load from file on init; generate and save if not present.
+- Cleanup handlers: Registered on `process.on("exit")`, `SIGINT`, and `SIGTERM` to stop server gracefully.
+- Tracking ID pattern: For permission requests, used `perm_${Date.now()}_${randomSuffix}` since actual notification ID is only known after ntfy publish.
+- Action buttons: Built using `getCallbackUrl()` with `/respond?id=...&response=yes|no` pattern.
+- Response handling note: Responses are INFORMATIONAL only - user must still approve/deny in OpenCode UI; there is no `permission.reply()` API.

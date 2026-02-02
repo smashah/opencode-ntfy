@@ -368,7 +368,7 @@ Task 1 (Schema) ─┬─> Task 2 (DB Setup) ─> Task 3 (Utilities)
 
 ---
 
-- [ ] 6. Create main plugin with event handlers
+- [x] 6. Create main plugin with event handlers
 
   **What to do**:
   - Create plugin entry point exporting `NtfyPlugin` function
