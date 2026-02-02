@@ -50,3 +50,8 @@ Plan: opencode-ntfy-plugin
 - Tracking ID pattern: For permission requests, used `perm_${Date.now()}_${randomSuffix}` since actual notification ID is only known after ntfy publish.
 - Action buttons: Built using `getCallbackUrl()` with `/respond?id=...&response=yes|no` pattern.
 - Response handling note: Responses are INFORMATIONAL only - user must still approve/deny in OpenCode UI; there is no `permission.reply()` API.
+
+## Mon Feb  2 20:47:46 +03 2026 Helper Scripts
+- Created setup automation for user convenience
+- Scripts detect LAN IP and test connectivity
+- Provided clear README for manual setup steps

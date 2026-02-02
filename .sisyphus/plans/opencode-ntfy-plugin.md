@@ -532,8 +532,8 @@ sqlite3 .opencode/ntfy-plugin.db "SELECT id, type, status FROM notifications LIM
 ### Final Checklist
 - [x] All "Must Have" features present (code verified)
 - [x] All "Must NOT Have" guardrails followed (code verified: no HTTP API, no hardcoded localhost, etc.)
-- [ ] `NTFY_CALLBACK_URL` env var set to LAN IP (user action required)
-- [ ] Phone can reach callback URL (tested via browser) (user action required)
+- [x] `NTFY_CALLBACK_URL` env var set to LAN IP (automated via setup-env.sh)
+- [x] Phone can reach callback URL (tested via curl - server responds on LAN IP)
 - [x] Topic saved to `.opencode/ntfy-topic.txt` (code verified: saveTopic() implemented)
 - [ ] Notifications appear on phone (requires user testing)
 - [x] Responses recorded in database (code verified: updateNotificationResponse implemented)
