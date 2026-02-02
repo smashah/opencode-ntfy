@@ -34,3 +34,9 @@ Plan: opencode-ntfy-plugin
 - Action header format: Implemented `buildActionsHeader` to convert action objects into a single string with comma-separated fields and semicolon-separated actions (e.g., "action=http, label=Yes, url=...; action=...").
 - Error handling: Wrapped CLI execution in try-catch; returns `null` and logs to `console.error` on failure (e.g., ntfy not installed or network error).
 - Multi-action support: Explicitly limited to 3 actions as per ntfy constraints.
+
+## [2026-02-02] Task 5: HTTP Response Server
+- Bun.serve routing pattern: Used the object-based `routes` syntax for clean mapping of endpoints.
+- Query parameter handling: Used `new URL(req.url).searchParams.get()` for robust parsing.
+- Network binding: Bound to `0.0.0.0` as required to allow external access (e.g., from a phone on the same LAN).
+- Verification: Tested with a mocked DB connection due to missing `drizzle-orm` in the environment. Logic verified with `curl` for all endpoints.

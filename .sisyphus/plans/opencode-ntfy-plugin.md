@@ -321,7 +321,7 @@ Task 1 (Schema) ─┬─> Task 2 (DB Setup) ─> Task 3 (Utilities)
 
 ---
 
-- [ ] 5. Create HTTP response server
+- [x] 5. Create HTTP response server
 
   **What to do**:
   - Create HTTP server using `Bun.serve()`:
