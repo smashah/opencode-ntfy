@@ -22,3 +22,15 @@ Plan: opencode-ntfy-plugin
     - `insertNotification`, `updateNotificationResponse`, `getNotificationById`, `getSessionByTopic`, `upsertSession` implemented using Drizzle sync APIs.
 - WAL mode enabled: `sqlite.run("PRAGMA journal_mode = WAL")` in `initDb()`.
 - Environment Note: `bun install drizzle-orm` failed due to network issues (ConnectionRefused). Code was written to spec, and verification was performed by manually creating the database file and tables using `bun:sqlite` directly to confirm schema validity.
+
+## [2026-02-02] Task 3: Utilities and Config
+- Truncation strategy: Implemented `truncateMessage` using UTF-8 byte measurement via `Buffer`. Backtracks from truncation limit to find the start of a multi-byte character to avoid partial character corruption. Reserves 3 bytes for "..." if truncated.
+- Rate limiter pattern: Implemented a simple interval-based `RateLimiter` class. Tracks `lastSendTime` and calculates if the minimum interval (default 6s) has elapsed.
+- File I/O approach: Used `Bun.write` and `Bun.file` for persistent topic storage in `.opencode/ntfy-topic.txt`.
+- Configuration: Standardized access to `NTFY_CALLBACK_URL` and `NTFY_RESPONSE_PORT` with sensible defaults for local development.
+
+## [2026-02-02] Task 4: ntfy CLI Wrapper
+- Bun shell pattern: Used `const cmd = $...` with chainable builders for optional flags, then `await cmd.json()` to parse the response.
+- Action header format: Implemented `buildActionsHeader` to convert action objects into a single string with comma-separated fields and semicolon-separated actions (e.g., "action=http, label=Yes, url=...; action=...").
+- Error handling: Wrapped CLI execution in try-catch; returns `null` and logs to `console.error` on failure (e.g., ntfy not installed or network error).
+- Multi-action support: Explicitly limited to 3 actions as per ntfy constraints.

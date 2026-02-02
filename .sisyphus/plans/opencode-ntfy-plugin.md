@@ -232,7 +232,7 @@ Task 1 (Schema) ─┬─> Task 2 (DB Setup) ─> Task 3 (Utilities)
 
 ---
 
-- [ ] 3. Create utility functions and configuration
+- [x] 3. Create utility functions and configuration
 
   **What to do**:
   - Create `truncateMessage(message, maxBytes=3500)`:
@@ -283,7 +283,7 @@ Task 1 (Schema) ─┬─> Task 2 (DB Setup) ─> Task 3 (Utilities)
 
 ---
 
-- [ ] 4. Create ntfy CLI wrapper
+- [x] 4. Create ntfy CLI wrapper
 
   **What to do**:
   - Create `publishNotification(options)` function:
